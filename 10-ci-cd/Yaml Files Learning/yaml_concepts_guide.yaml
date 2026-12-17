@@ -1,0 +1,107 @@
+# ==============================================================================
+# YAML COMPLETE QUICK-REFERENCE & CONCEPTS GUIDE
+# ==============================================================================
+# Core Rules:
+#   1. Use SPACES only for indentation (never Tabs). 2 spaces is the standard.
+#   2. Always put a space after a colon (key: value).
+#   3. Keys are case-sensitive (Name != name).
+# ==============================================================================
+
+# Optional: marks the start of a YAML document (used to separate multi-doc files like Kubernetes manifests)
+---
+
+# ------------------------------------------------------------------------------
+# 1. KEY-VALUE PAIRS & BASIC DATA TYPES (Scalars)
+# ------------------------------------------------------------------------------
+name: Hamza                 # String (quotes optional unless using special characters)
+age: 19                     # Integer (no quotes; "19" would be treated as a string)
+is_active: true             # Boolean (true or false)
+price: 19.99                # Float (decimal number)
+empty_value: null           # Null (can also be written as ~ or left blank)
+version: "3.10"             # Quoted string (without quotes, YAML parses 3.10 as float 3.1)
+ambiguous_word: "no"        # Always quote yes/no/on/off (YAML 1.1 parsers treat them as booleans)
+
+# ------------------------------------------------------------------------------
+# 2. LIST OF OBJECTS (Sequence of Mappings)
+# ------------------------------------------------------------------------------
+# A hyphen (-) starts a list item.
+# All keys inside the same object MUST align vertically with the first key ('name').
+server:
+  - name: Server1           # First object in the list
+    ip: 192.135.24.2        # Aligned with 'name'
+    capacity: 10000         # Integer value
+
+# ------------------------------------------------------------------------------
+# 3. LIST OF SINGLE-KEY OBJECTS vs. SIMPLE LISTS
+# ------------------------------------------------------------------------------
+# Each item below is an object with one key ('name').
+list-of-social-media:
+  - name: Facebook
+  - name: Instagram
+  - name: Twitter
+  - name: LinkedIn
+
+# Simple list of strings (Block style - preferred for readability):
+tools:
+  - Docker
+  - Kubernetes
+  - Terraform
+
+# Simple list (Flow style - inline, JSON-like):
+ports: [80, 443, 8080]
+
+# ------------------------------------------------------------------------------
+# 4. MULTIPLE OBJECTS IN A LIST
+# ------------------------------------------------------------------------------
+# Tip: Stick to one naming style (snake_case or kebab-case) across a file.
+list_of_objects:
+  - name: Object1
+    type: TypeA
+  - name: Object2
+    type: TypeB
+
+# ------------------------------------------------------------------------------
+# 5. NESTED OBJECTS (Mapping inside a Mapping)
+# ------------------------------------------------------------------------------
+# Indentation defines parent-child hierarchy.
+database:
+  host: localhost
+  port: 5432
+  credentials:
+    user: admin
+    env: production
+
+# ------------------------------------------------------------------------------
+# 6. MULTI-LINE STRINGS (Block Scalars)
+# ------------------------------------------------------------------------------
+# Pipe (|) = Literal Block: preserves line breaks exactly as written.
+# Common in CI/CD scripts (GitHub Actions, GitLab CI) and shell commands.
+testing: |
+  This is a multi-line string.
+  It can span multiple lines.
+  Each line will be preserved in the output.
+
+# Greater-than (>) = Folded Block: joins lines into a single paragraph (newlines become spaces).
+description: >
+  This text spans multiple lines in the file,
+  but YAML merges it into a single line when parsed.
+
+# ------------------------------------------------------------------------------
+# 7. ANCHORS (&) AND ALIASES (*) — Reusable Config (DRY Principle)
+# ------------------------------------------------------------------------------
+# Common in Docker Compose and CI/CD pipelines to avoid repeating settings.
+default_settings: &defaults
+  retries: 3
+  timeout: 30s
+
+service_a:
+  <<: *defaults             # Merges all key-value pairs from 'default_settings'
+  name: auth-service
+
+service_b:
+  <<: *defaults
+  name: billing-service
+  timeout: 60s              # Overrides the inherited 'timeout' value
+
+# Optional: marks the end of a YAML document
+...

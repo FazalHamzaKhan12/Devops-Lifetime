@@ -1,0 +1,20 @@
+name: Hamza
+age: 19
+server:
+  - name: Server1
+    ip: 192.135.24.2
+    capacity: 10000
+list-of-social-media:
+  - name: Facebook
+  - name: Instagram
+  - name: Twitter
+  - name: LinkedIn
+testing: |
+  This is a multi-line string.
+  It can span multiple lines.
+  Each line will be preserved in the output.
+list_of-objects:
+  - name: Object1
+    type: TypeA
+  - name: Object2
+    type: TypeB
