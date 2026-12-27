@@ -8,6 +8,14 @@ Browser  ──▶  Frontend (React + Nginx :4173)  ──/api──▶  Backend
 
 ---
 
+## Live Application Preview
+
+![TaskOps Dashboard Preview](./project%20images/web%20look.png)
+
+*TaskOps Command Center — real-time sprint completion, live task queue, workload distribution, and workspace management.*
+
+---
+
 ## Key Highlights
 
 - **3-Tier Containerized Stack:** React 18 frontend served by hardened Nginx (`nginx:1.27-alpine`), Go REST API backend (multi-stage static binary on `alpine`), and PostgreSQL 16 with automatic schema & seed initialization.
@@ -18,6 +26,8 @@ Browser  ──▶  Frontend (React + Nginx :4173)  ──/api──▶  Backend
 ---
 
 ## DevSecOps CI/CD Architecture
+
+![TaskOps Automated DevSecOps CI/CD Architecture](./project%20images/taskops_linkedin_architecture_v2_1798347791545.jpg)
 
 All workflows are orchestrated by [`.github/workflows/devsecops.yml`](.github/workflows/devsecops.yml):
 
@@ -260,6 +270,7 @@ taskops/
 ├── frontend/                      # React 18 + Vite + Tailwind + Nginx Dockerfile
 ├── backend/                       # Go + Gin API + multi-stage Alpine Dockerfile
 ├── init/postgres/                 # Database schema & seed SQL scripts
+├── project images/                # Architecture diagram & live UI screenshots
 ├── docker-compose.yml             # Full 3-tier stack definition
 ├── sonar-project.properties       # SonarQube project configuration
 ├── .env.example                   # Environment variable template
