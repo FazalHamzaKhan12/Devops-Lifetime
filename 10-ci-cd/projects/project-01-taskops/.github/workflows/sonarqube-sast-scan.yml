@@ -1,0 +1,18 @@
+name: SAST Code Analysis (SonarQube)
+
+on:
+    workflow_call:
+
+jobs:
+    sonar-qube:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - name: SonarQube SCAN
+              uses: SonarSource/sonarqube-scan-action@v9.0.0
+              env:
+                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+                  SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
