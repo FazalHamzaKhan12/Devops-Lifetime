@@ -1,0 +1,25 @@
+name: PracticeCI-CD
+
+on: workflow_dispatch
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Writing
+        run: echo "Code writing is done"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build the written code
+        run: echo "Code is builded already"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: testing
+        run: echo "Testing the application"
+  deploys:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the application
+        run: echo "Deploying the application"

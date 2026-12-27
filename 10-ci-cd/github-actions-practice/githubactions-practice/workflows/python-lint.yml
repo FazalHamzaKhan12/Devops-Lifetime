@@ -1,0 +1,26 @@
+# What is goal of your workflow 
+# Goal: Whenever someone changes the python code, the liner will check if the sytax, format or indentation is correct or not
+
+name: Python Linter
+
+on:
+  workflow_dispatch:
+
+jobs:
+  code-linting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout/clone the code
+        uses: actions/checkout@v7
+
+    # this step will install python 
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # this step will install the linting tool
+      - name: Installing linter
+        run: pip install ruff
+      # this step will run the linter and check the code
+      - name: check the files for linting
+        run: ruff check .

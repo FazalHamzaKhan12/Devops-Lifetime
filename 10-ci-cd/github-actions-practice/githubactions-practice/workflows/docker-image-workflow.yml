@@ -1,0 +1,26 @@
+name: CI Practice
+
+on:
+   workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        
+      - name: Docker Setup [Login]
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      
+      - name: Verify Docker
+        run: docker info
+
+      - name: Docker pull repo
+        run: docker pull fazalhamzakhan/simple_java_docker:v1
+
+      - name: Verify Docker Image
+        run: docker images

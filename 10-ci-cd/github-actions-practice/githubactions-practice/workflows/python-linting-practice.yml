@@ -1,0 +1,23 @@
+name: Linting Python
+
+on:
+  workflow_dispatch:
+
+jobs:
+  Code-Linting:
+    runs-on: ubuntu-latest
+   
+    steps:
+      - name: Github cloning
+        uses: actions/checkout@v7
+
+      - name: pythonSetup
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Linting Installation
+        run: pip install ruff
+
+      - name: Linting files of python
+        run: ruff check .
