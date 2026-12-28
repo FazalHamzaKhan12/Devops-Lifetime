@@ -1,0 +1,23 @@
+name: CI|CD Pipeline
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    s3-process:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v4
+
+            - name: Access to Amazon Account
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                  aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                  aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                  aws-region: us-east-1
+
+            - name: S3 publishing
+              run: aws s3 sync . s3://amz-portfolio-host --delete --exclude ".git/*"
