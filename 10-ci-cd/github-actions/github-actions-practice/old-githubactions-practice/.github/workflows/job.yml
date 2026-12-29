@@ -1,0 +1,39 @@
+name: Jobs Test
+on:
+    workflow_run:
+        workflows: [First Workflow]
+        types:
+            - completed
+
+jobs:
+    validate-file:
+        if: ${{ github.event.workflow_run.conclusion == 'success' }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Chckoout
+              uses: actions/checkout@v4
+
+            - name: Validate HTML file
+              run: test -f index.html
+
+    validate-js:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Chckoout
+              uses: actions/checkout@v4
+
+            - name: Validate script.js file
+              run: test -f script.js
+
+    validate-cdoe:
+        needs: [validate-file, validate-js]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Chckoout
+              uses: actions/checkout@v4
+
+            - name: Validate js code
+              run: node --check script.js
+
+            - name: Validate html code
+              run: npx htmlhint index.html

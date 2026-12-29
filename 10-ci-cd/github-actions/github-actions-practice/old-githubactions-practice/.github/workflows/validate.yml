@@ -1,0 +1,19 @@
+name: Validate Files
+
+on: workflow_dispatch
+
+jobs:
+    validate-files:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Chckoout
+              uses: actions/checkout@v4
+
+            - name: Validate HTML file
+              run: test -f index.html
+
+            - name: Validate JS file
+              run: test -f script.js
+
+            - name: Validate js code
+              run: node --check script.js
