@@ -1,0 +1,29 @@
+services:
+  web:
+    container_name: devops-launchpad
+    # Locally: `docker compose up --build` builds and tags devops-launchpad:local
+    # On EC2:  set IMAGE_NAME=ghcr.io/<your-github-username>/devops-launchpad:latest in .env
+    #          and run `docker compose pull && docker compose up -d --no-build`
+    image: ${IMAGE_NAME:-devops-launchpad:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "${HOST_PORT:-8000}:${PORT:-8000}"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; port = os.getenv('PORT', '8000'); urllib.request.urlopen(f'http://127.0.0.1:{port}/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ deployment.app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header py-5">
+    <div class="container py-3">
+        <span class="badge hero-badge mb-3 px-3 py-2 rounded-pill">About the Project</span>
+        <h1 class="display-5 fw-bold hero-gradient-text mb-3">Purpose of DevOps Launchpad</h1>
+        <p class="lead hero-lead mb-0">
+            A practical, production-minded Flask web application built specifically to master
+            containerization, automated quality checks, and cloud deployment workflows.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container py-2">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h2 class="h3 fw-bold text-white mb-3">Why This Project Exists</h2>
+                <p class="text-secondary mb-3">
+                    Learning DevOps is most effective when you work with a real, deployable
+                    application. <strong class="text-white">DevOps Launchpad</strong> provides a clean Python and
+                    Flask codebase with zero unnecessary complexity—so you can focus on mastering
+                    the delivery lifecycle from local development to a live Ubuntu server on AWS EC2.
+                </p>
+                <p class="text-secondary mb-4">
+                    Runtime details such as version, environment name, and deployment status are
+                    injected via environment variables, while the dedicated <code>/health</code>
+                    endpoint enables automated Docker health checks and post-deployment verification.
+                </p>
+
+                <h2 class="h3 fw-bold text-white mb-3">Learning Objectives</h2>
+                <div class="list-group shadow-sm rounded-4 overflow-hidden">
+                    <div class="list-group-item dark-list-item p-3 d-flex gap-3">
+                        <i class="bi bi-check2-circle text-emerald fs-5"></i>
+                        <div>
+                            <div class="fw-semibold text-white">Production Containerization with Docker</div>
+                            <div class="small text-secondary">
+                                Build lean Python slim images, run Gunicorn under a non-root user,
+                                and verify container readiness with health checks.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item dark-list-item p-3 d-flex gap-3">
+                        <i class="bi bi-check2-circle text-emerald fs-5"></i>
+                        <div>
+                            <div class="fw-semibold text-white">Continuous Integration (CI)</div>
+                            <div class="small text-secondary">
+                                Run automated pytest suites and Ruff linting checks on every push
+                                and pull request using GitHub Actions.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item dark-list-item p-3 d-flex gap-3">
+                        <i class="bi bi-check2-circle text-emerald fs-5"></i>
+                        <div>
+                            <div class="fw-semibold text-white">Container Registry Publishing (GHCR)</div>
+                            <div class="small text-secondary">
+                                Build, tag, and push immutable Docker images to GitHub Container
+                                Registry for repeatable releases.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item dark-list-item p-3 d-flex gap-3">
+                        <i class="bi bi-check2-circle text-emerald fs-5"></i>
+                        <div>
+                            <div class="fw-semibold text-white">Automated Deployment to AWS EC2</div>
+                            <div class="small text-secondary">
+                                Connect securely over SSH to an Ubuntu EC2 instance, pull the
+                                latest container image, restart via Docker Compose, and verify
+                                the <code>/health</code> endpoint.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="glass-card rounded-4 p-4">
+                    <h3 class="h5 fw-bold text-white mb-3">Current Instance Snapshot</h3>
+                    <dl class="row mb-4 small">
+                        <dt class="col-5 text-secondary">Application</dt>
+                        <dd class="col-7 fw-semibold text-white">{{ deployment.app_name }}</dd>
+
+                        <dt class="col-5 text-secondary">Version</dt>
+                        <dd class="col-7 fw-semibold text-emerald">v{{ deployment.app_version }}</dd>
+
+                        <dt class="col-5 text-secondary">Environment</dt>
+                        <dd class="col-7 fw-semibold text-white text-capitalize">{{ deployment.environment }}</dd>
+
+                        <dt class="col-5 text-secondary">Status</dt>
+                        <dd class="col-7 fw-semibold text-info">{{ deployment.deployment_status }}</dd>
+
+                        <dt class="col-5 text-secondary">Health</dt>
+                        <dd class="col-7 fw-semibold text-emerald">{{ deployment.health }}</dd>
+                    </dl>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('main.health') }}" class="btn btn-emerald">
+                            <i class="bi bi-heart-pulse me-2"></i>Inspect /health JSON
+                        </a>
+                        <a href="{{ url_for('main.pipeline_api') }}" class="btn btn-outline-info">
+                            <i class="bi bi-diagram-2 me-2"></i>Inspect /api/pipeline JSON
+                        </a>
+                        <a href="{{ url_for('main.home') }}" class="btn btn-outline-light">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}{{ deployment.app_name }} | Building, Automating and Deploying with DevOps{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5">
+    <div class="container py-4 py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge hero-badge mb-3 px-3 py-2 rounded-pill">
+                    <i class="bi bi-stars me-1"></i> {{ deployment.app_name }} &middot; Release v{{ deployment.app_version }}
+                </span>
+                <h1 class="display-4 fw-bold hero-gradient-text mb-4">
+                    Building, Automating and Deploying with DevOps
+                </h1>
+                <p class="lead hero-lead mb-4">
+                    Welcome to <strong>DevOps Launchpad v2.0</strong> — upgraded with a Cyber Command Center
+                    interface, live CI/CD pipeline telemetry, interactive stack filtering, and real-time
+                    <code>/health</code> latency probes deployed automatically to AWS EC2.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#pipeline" class="btn btn-emerald btn-lg px-4">
+                        <i class="bi bi-diagram-2-fill me-2"></i>Inspect CI/CD Pipeline
+                    </a>
+                    <a href="#technologies" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-layers-fill me-2"></i>Tech Stack
+                    </a>
+                    <a href="{{ url_for('main.about') }}" class="btn btn-outline-info btn-lg px-4">
+                        <i class="bi bi-journal-code me-2"></i>Learning Goals
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card p-4 rounded-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-uppercase small fw-semibold text-secondary">
+                            <i class="bi bi-cpu me-1 text-emerald"></i>Live Container Telemetry
+                        </span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                            <span class="health-dot me-2"></span>{{ deployment.health }}
+                        </span>
+                    </div>
+                    <ul class="list-unstyled mb-4 small">
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary-subtle">
+                            <span class="text-secondary">Application</span>
+                            <span class="fw-semibold text-white">{{ deployment.app_name }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary-subtle">
+                            <span class="text-secondary">Version</span>
+                            <span class="fw-semibold text-emerald">v{{ deployment.app_version }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary-subtle">
+                            <span class="text-secondary">Environment</span>
+                            <span class="fw-semibold text-white text-capitalize">{{ deployment.environment }}</span>
+                        </li>
+                        <li class="d-flex justify-content-between pt-2">
+                            <span class="text-secondary">Deployment Status</span>
+                            <span class="fw-semibold text-info">{{ deployment.deployment_status }}</span>
+                        </li>
+                    </ul>
+
+                    <!-- Live /health Ping Interactive Widget -->
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <button id="pingHealthBtn" type="button" class="btn btn-sm btn-emerald">
+                            <i class="bi bi-activity me-1"></i>Ping /health Live
+                        </button>
+                        <span id="pingLatency" class="small text-secondary">Ready to probe</span>
+                    </div>
+                    <pre id="pingOutput" class="ping-output rounded-3 p-3 mb-0">Click "Ping /health Live" to test live container response...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Automated CI/CD Pipeline Flow Section -->
+<section id="pipeline" class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-5">
+            <span class="text-uppercase small fw-bold text-emerald tracking-wide">GitHub Actions Workflow</span>
+            <h2 class="fw-bold text-white mt-2">Automated CI/CD Deployment Pipeline</h2>
+            <p class="mx-auto section-subtitle">
+                Every push to <code>main</code> flows through automated quality gates, container publishing,
+                and zero-touch SSH deployment to AWS EC2.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for stage in pipeline_stages %}
+            <div class="col-md-6 col-lg-3">
+                <div class="pipeline-card rounded-4 p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="pipeline-step-num">STAGE {{ stage.step }}</span>
+                        <i class="bi {{ stage.icon }} fs-4 text-info"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-white mb-1">{{ stage.title }}</h3>
+                    <div class="small text-emerald fw-semibold mb-3">{{ stage.tool }}</div>
+                    <p class="small text-secondary mb-0 mt-auto">{{ stage.detail }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- DevOps Technologies Section -->
+<section id="technologies" class="py-5 section-surface">
+    <div class="container py-3">
+        <div class="text-center mb-4">
+            <span class="text-uppercase small fw-bold text-info tracking-wide">Core Stack</span>
+            <h2 class="fw-bold text-white mt-2">DevOps Technologies</h2>
+            <p class="mx-auto section-subtitle">
+                Filter the tools and engineering practices powering modern cloud-native delivery pipelines.
+            </p>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filter technologies">
+            <button type="button" class="btn btn-sm rounded-pill px-3 filter-btn active" data-filter="all">
+                All ({{ technologies|length }})
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 filter-btn" data-filter="automation">
+                CI/CD &amp; Automation
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 filter-btn" data-filter="containers">
+                Containers &amp; Observability
+            </button>
+            <button type="button" class="btn btn-sm rounded-pill px-3 filter-btn" data-filter="cloud">
+                Cloud &amp; Infra
+            </button>
+        </div>
+
+        <div class="row g-4" id="techGrid">
+            {% for tech in technologies %}
+            <div class="col-md-6 col-lg-4 tech-item" data-group="{{ tech.group }}">
+                <div class="card tech-card h-100 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="tech-icon d-inline-flex align-items-center justify-content-center rounded-3">
+                                <i class="bi {{ tech.icon }}"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-white mb-0">{{ tech.name }}</h3>
+                                <span class="small text-emerald">{{ tech.category }}</span>
+                            </div>
+                        </div>
+                        <p class="card-text text-secondary mb-0">
+                            {{ tech.description }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Deployment Information Section -->
+<section id="deployment" class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-5">
+            <span class="text-uppercase small fw-bold text-emerald tracking-wide">Runtime Metadata</span>
+            <h2 class="fw-bold text-white mt-2">Deployment Information</h2>
+            <p class="mx-auto section-subtitle">
+                These values are driven by environment variables so you can verify each deployment
+                across local, staging, and AWS EC2 production environments.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg">
+                <div class="info-tile p-4 rounded-4 h-100">
+                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Application Name</div>
+                    <div class="fs-5 fw-bold text-white">{{ deployment.app_name }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg">
+                <div class="info-tile p-4 rounded-4 h-100">
+                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Application Version</div>
+                    <div class="fs-5 fw-bold text-emerald">v{{ deployment.app_version }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg">
+                <div class="info-tile p-4 rounded-4 h-100">
+                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Environment</div>
+                    <div class="fs-5 fw-bold text-white text-capitalize">{{ deployment.environment }}</div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg">
+                <div class="info-tile p-4 rounded-4 h-100">
+                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Deployment Status</div>
+                    <div class="fs-5 fw-bold text-info">{{ deployment.deployment_status }}</div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-lg">
+                <div class="info-tile p-4 rounded-4 h-100 border-success-subtle">
+                    <div class="small text-uppercase text-secondary fw-semibold mb-1">Application Health</div>
+                    <div class="fs-5 fw-bold text-emerald d-flex align-items-center gap-2">
+                        <span class="health-dot"></span>
+                        {{ deployment.health }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Live /health latency probe
+    const pingBtn = document.getElementById("pingHealthBtn");
+    const pingOutput = document.getElementById("pingOutput");
+    const pingLatency = document.getElementById("pingLatency");
+
+    if (pingBtn) {
+        pingBtn.addEventListener("click", async () => {
+            pingBtn.disabled = true;
+            pingLatency.textContent = "Probing...";
+            const start = performance.now();
+            try {
+                const res = await fetch("{{ url_for('main.health') }}", { cache: "no-store" });
+                const data = await res.json();
+                const ms = Math.round(performance.now() - start);
+                pingLatency.textContent = `HTTP ${res.status} • ${ms} ms`;
+                pingOutput.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                pingLatency.textContent = "Request failed";
+                pingOutput.textContent = String(err);
+            } finally {
+                pingBtn.disabled = false;
+            }
+        });
+    }
+
+    // Interactive technology stack filtering
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const techItems = document.querySelectorAll(".tech-item");
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            filterButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const selected = btn.getAttribute("data-filter");
+            techItems.forEach((item) => {
+                const match = selected === "all" || item.getAttribute("data-group") === selected;
+                item.classList.toggle("d-none", !match);
+            });
+        });
+    });
+</script>
+{% endblock %}
